@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('dentists', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->enum('specialty',['General_dentistry,Orthodontics,Endodontics,Periodontics,Prosthodontics,Oral and maxillofacial surgery,Pediatric dentistry,Oral medicine and pathology,Oral radiology']);
             $table->enum('color',['Red','Green','Blue','Yellow','Black','White','Brown'])->default('Red');

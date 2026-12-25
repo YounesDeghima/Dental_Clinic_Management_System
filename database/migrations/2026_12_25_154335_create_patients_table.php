@@ -12,12 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('patients', function (Blueprint $table) {
+            $table->id();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->string('first_name');
             $table->string('last_name');
             $table->date('birth_date');
             $table->enum('gender', ['Male', 'Female']);
-            $table->int('phone_number');
+            $table->integer('phone_number');
             $table->string('address');
             $table->string('allergies');
             $table->string('medical_notes');

@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->int('phone_number');
+            $table->integer('phone_number');
             $table->string('password');
-            $table->enum('role', ['admin', 'dentist','receptionist','assistant','patient'])->default('user');
+            $table->enum('role', ['admin', 'dentist','receptionist','assistant','patient'])->default('patient');
         });
     }
 
